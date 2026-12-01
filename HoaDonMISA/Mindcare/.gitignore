@@ -1,8 +1,6 @@
-venv/
 __pycache__/
 *.pyc
-convert_log.txt
-meinvoice_output.xlsx
+*.log
 build/
 dist/
 build_env/

@@ -1,12 +1,19 @@
 # -*- mode: python ; coding: utf-8 -*-
+from PyInstaller.utils.hooks import collect_all
+
+datas = [('mindcare.ico', '.'), ('mindcare_logo.png', '.')]
+binaries = []
+hiddenimports = ['convert_misa_xbh', 'openpyxl', 'xlrd', 'xlwt', 'xlutils', 'xlutils.copy', 'difflib', 'unicodedata']
+tmp_ret = collect_all('xlutils')
+datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 
 
 a = Analysis(
-    ['gui.py'],
+    ['gui_misa_xbh.py'],
     pathex=[],
-    binaries=[],
-    datas=[('mindcare.ico', '.'), ('mindcare_logo.png', '.')],
-    hiddenimports=['mindcare_convert', 'dateutil.parser', 'openpyxl'],
+    binaries=binaries,
+    datas=datas,
+    hiddenimports=hiddenimports,
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
